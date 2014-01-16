@@ -12,4 +12,4 @@ Poser::alias(array(
 Poser::register();
 ```
 
-And you're good to go!
+And you're good to go! You can now change the namespaces at your own pace, without breaking your app.
