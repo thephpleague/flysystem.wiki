@@ -9,7 +9,7 @@ Poser::alias(array(
     'Flysystem\\*' => 'League\\Flysystem\\$1',
 ));
 
-Poser::register
+Poser::register();
 ```
 
 And you're good to go!
