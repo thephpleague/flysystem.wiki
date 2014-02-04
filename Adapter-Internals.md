@@ -20,7 +20,7 @@ When an Adapter returns any kind of meta data it should ALWAYS return in the for
 ## Meta Data Values
 
 key         | description
-------------+------------------------
+----------- | ------------------------
 type        | file or dir
 path        | path to the file or dir
 contents    | file contents
