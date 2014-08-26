@@ -27,6 +27,21 @@ contents    | file contents
 stream      | stream resource
 visibility  | public or private
 
+## Call flow logic
+
+The `Filesystem` class orchestrates all the actions fired on an adapter. This centralises some of the routines and prevents adapters from dealing with certain situations. Because the Filesystem class caches the results, either in memory (per request / instance) or persistent, a great speed improvement is achieved. The following assumptions can be made:
+
+* A file will be absent when a `write` or `writeStream` method is called.
+* A file will be present when a `update`, `updateStream`, `delete` method is called.
+
+## Expected behaviour in handling directory creation during writes
+
+In many new-age filesystems directories are non-existing or second class citizens. Therefor adapters should implicitly create directories when a `write` or `writeStream` method is called. This ensures the behaviour is consistent across the different adapters.
+
+## Expected behaviour when listing contents.
+
+The result of the `listContents` must always contain the full path of the root specified in the adapter. When adapters don't support directories (linear filesystem / key => value stores) the directory structure can be emulated using the `League\Flysystem\Util::emulateDirectories` helper. This will ensure the existence of all parent directories in the result set.
+
 ## Exception Handling
 
 Exceptions from underlying packages should NOT be caught in case of actual unexpected behaviour. Some adapters will throw a message when a file is not found, which is always possible. This exception will be caught as it is expected behaviour.
