@@ -21,11 +21,14 @@ When an Adapter returns any kind of meta data it should ALWAYS return in the for
 
 key         | description
 ----------- | ------------------------
-type        | file or dir
+type        | `file` or `dir`
 path        | path to the file or dir
-contents    | file contents
-stream      | stream resource
-visibility  | public or private
+contents    | file contents (string)
+stream      | stream (resource)
+visibility  | `public` or `private`
+timestamp   | modified time
+
+When an adapter can not provide the metadata with the key that's required to satisfy the call, `false` should be returned.
 
 ## Call flow logic
 
